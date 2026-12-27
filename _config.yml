@@ -11,3 +11,6 @@ sass:
 
 plugins:
   - jekyll-sitemap
+
+exclude:
+  - AGENTS.md
