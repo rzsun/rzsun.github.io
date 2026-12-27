@@ -1,0 +1,13 @@
+title:               rzsun.dev
+url:                 "https://rzsun.dev"
+baseurl:             ""
+permalink:           pretty
+markdown:            kramdown
+author:              RZ Sun
+
+sass:
+  sass_dir:          _sass
+  style:             :compressed
+
+plugins:
+  - jekyll-sitemap

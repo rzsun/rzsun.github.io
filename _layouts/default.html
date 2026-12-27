@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  {% include head.html %}
+
+  <body>
+    <div class="container content">
+      {% if page.header-image %} <header class="masthead-no-margin">
+      {% else %}<header class="masthead">{% endif %}
+        <h3 class="masthead-title">
+            <a href="{{ site.baseurl }}/" title="Home">{{ site.title }}</a>
+        </h3>
+      </header>
+    </div>
+
+    {{ content }}
+
+  </body>
+</html>

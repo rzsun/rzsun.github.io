@@ -1,0 +1,19 @@
+---
+layout: default
+title: Home
+---
+<main>
+  <div class="container content">
+    <div class="posts">
+      <ul>
+        {% for post in site.posts %}
+          <li>
+            <a href="{{ site.baseurl }}{{ post.url }}">
+                {{ post.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</main>
