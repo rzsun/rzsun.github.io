@@ -67,7 +67,3 @@ The result is that I almost never have to manually export files, copy numbers be
 
 ![Auto-prepped lifting sheet and daily Google Calendar coaching briefing](/assets/personal-fitness-trainer-agent/coach-in-action.png)
 ###### What it looks like day to day: the auto-prepped mobile lifting sheet on the left, and the daily Google Calendar coaching briefing on the right.
-
-## Next Steps
-
-- **Sleep integration:** Pulling in sleep and recovery metrics (e.g., from Apple Health) so the agent can factor sleep quality directly into daily coaching notes and better explain unexpected fatigue on runs or lifts.
