@@ -9,11 +9,30 @@
       {% else %}<header class="masthead">{% endif %}
         <h3 class="masthead-title">
             <a href="{{ site.baseurl }}/" title="Home">{{ site.title }}</a>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
         </h3>
       </header>
     </div>
 
     {{ content }}
 
+    <script>
+      (function() {
+        var btn = document.getElementById('theme-toggle');
+        var root = document.documentElement;
+        function isDark() {
+          var t = root.getAttribute('data-theme');
+          return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function render() { btn.textContent = isDark() ? 'light' : 'dark'; }
+        btn.addEventListener('click', function() {
+          var next = isDark() ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+          render();
+        });
+        render();
+      })();
+    </script>
   </body>
 </html>
