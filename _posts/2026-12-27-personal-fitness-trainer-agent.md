@@ -24,7 +24,6 @@ The biggest bottleneck was that all of this data was fragmented across different
 Before AI agents, answering a simple question like *"why was leg day so hard?"* meant manually cross-referencing multiple apps and tabs—checking my lifting spreadsheet, looking at recent mileage in Strava, and checking daily steps in Apple Health to realize I had both a long run and a huge spike in weekly steps right before squatting.
 
 ![Fragmented training data across spreadsheets, Strava, and Apple Health](/assets/personal-fitness-trainer-agent/fragmented-data.jpg)
-###### Answering why leg day felt harder than usual meant cross-referencing multiple apps—my lifting spreadsheet, Strava, and Apple Health.
 
 It was tedious enough that I rarely did it consistently. With an agent that can pull from all of these sources and reason over them together, I can finally ask questions in plain language and get answers grounded in my actual training data.
 
