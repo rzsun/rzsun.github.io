@@ -1,100 +1,100 @@
 ---
 layout: post
-title: "Building a Personal Fitness Trainer Agent"
+title: "Building Hybrid Coach: A Personal Fitness Trainer Agent"
 ---
 
 ## Motivation
 
-I wanted a personalized coach to help with my running and lifting goals—something that actually knows my training history and can answer specific, day-to-day questions:
+I wanted a coach for my running and lifting that knows my training history and can answer specific questions:
 
-- Why did I feel unusually tired on today's run?
+- Why did I feel tired on today's run?
 - What has my weekly training volume looked like over the last few months?
-- When is it time to increase weight on a lift?
+- When should I increase weight on a lift?
 
-Generic training plans and apps don't really solve this. They only see one slice of your data, and they can't reason across everything that affects performance—mileage, lifting sessions, sleep, HRV, weather, and progression over time.
+Generic training apps only see one slice of the data and can't reason across mileage, lifting, sleep, HRV, weather, and progression together.
 
-## Why This Was Hard Before Agents
+## The Problem: Fragmented Data
 
-The biggest bottleneck was that all of this data was fragmented across different sources:
+My training data lived in three separate places:
 
-- **Strava** for runs, pace, heart rate, and weekly mileage
-- **Apple Health** for sleep, resting heart rate, HRV, and daily activity
-- **Spreadsheets** for lifting logs, sets, reps, and weight progression
+- **Strava**: runs, pace, heart rate, weekly mileage
+- **Apple Health**: sleep, resting HR, HRV, daily steps
+- **Spreadsheets**: lifting logs, sets, reps, weight progression
 
-Before AI agents, answering a simple question like *"why was leg day so hard?"* meant manually cross-referencing multiple apps and tabs—checking my lifting spreadsheet, looking at recent mileage in Strava, and checking daily steps in Apple Health to realize I had both a long run and a huge spike in weekly steps right before squatting.
+Answering a question like *"why was leg day so hard?"* meant cross-referencing all three manually—checking my lifting sheet, recent mileage in Strava, and daily steps in Apple Health.
 
 ![Fragmented training data across spreadsheets, Strava, and Apple Health](/assets/personal-fitness-trainer-agent/fragmented-data.jpg)
 
-It was tedious enough that I rarely did it consistently. With an agent that can pull from all of these sources and reason over them together, I can finally get answers grounded in my actual training data—without doing the data wrangling myself.
+With an agent pulling from all of these sources, I get answers grounded in my actual training data without doing the manual lookup.
 
-## What Makes It Actually Useful
+## Why I Actually Use It
 
-After iterating on this for a while, two things turned it from a neat experiment into something I use every day:
+Two things made this stick:
 
-1. **Zero-touch syncing and proactive coaching:** I don't export files, copy numbers between apps, or remember to ask for a check-in. Everything syncs automatically in the background, and the coach updates my plan, briefings, and lifting targets on a schedule.
-2. **A standalone web frontend:** Chat is great for ad-hoc questions, and Google Calendar/Sheets are handy in specific moments, but for reviewing a week of training or digging into a run, nothing beats a dedicated dashboard.
+1. **A coach I can talk to that tracks my progress:** I can ask it anything, and it proactively checks in, tracks progress over time, and updates my plan and lifting targets without manual exports.
+2. **One place for both runs and lifts:** I stopped using Google Sheets for gym logging and Google Calendar for briefings. Everything now lives in one static web app pinned to my iPhone home screen.
 
-## The Standalone Frontend
+## One Place for Runs and Lifts
 
-Everything the agent syncs and writes is compiled into a self-contained static site (generated with zero external Python dependencies) and published to GitHub Pages. It's the main place I go to see where my week stands.
+The site is generated as static HTML and hosted on GitHub Pages.
 
-### Training Dashboard & Calendar
+### Dashboard & Calendar
 
-The landing page gives a quick snapshot of the week—mileage, recent runs, latest briefing, and latest check-in—above an interactive monthly calendar. Clicking any run opens its full report; clicking a day with a dot pulls up that day's archived coaching briefing.
+Weekly stats at the top and a monthly calendar below. Runs and lifts are color-coded on a 5-tier intensity scale (HR zone for runs, Tiered INOL for lifts). Clicking a session opens its report; clicking a day with a dot opens that day's briefing.
 
-![Training Dashboard with weekly stats and interactive monthly calendar](/assets/personal-fitness-trainer-agent/dashboard-calendar.jpg)
-###### The main dashboard: weekly volume at the top, runs and lifts on the calendar, and dots marking archived daily briefings.
+![Training Dashboard with weekly stats and intensity color-coded monthly calendar](/assets/personal-fitness-trainer-agent/dashboard-calendar.png)
 
-### Daily Briefings & Coaching Check-Ins
+### Daily Briefings & Check-Ins
 
-Right below the calendar is the **Daily Briefing**: a weekly scorecard against my active training plan, a recap of completed runs with key metrics, and short coaching notes that factor in recent fatigue, HRV, and the upcoming weather forecast.
+Below the calendar is the **Daily Briefing**: weekly scorecard against the plan, recent run recap, and coaching notes factoring in fatigue, HRV, and the weather forecast.
 
 ![Daily Briefing showing weekly scorecard, run recap, and coaching notes](/assets/personal-fitness-trainer-agent/dashboard-briefing.jpg)
-###### Daily Briefing: planned vs. completed blocks, per-run metrics, and concrete sequencing advice for the rest of the week.
 
-At the end of each week (or whenever I trigger one), the agent writes a deeper **Coaching Check-In** comparing planned vs. actual volume, benchmarking weather-normalized aerobic efficiency, and rolling over targets for the next week.
+At the end of each week, the agent writes a **Coaching Check-In** comparing planned vs. actual volume, benchmarking weather-normalized aerobic efficiency, and setting next week's targets.
 
 ![Coaching Check-In with weekly scorecard and weather-normalized session benchmarks](/assets/personal-fitness-trainer-agent/dashboard-checkin.jpg)
-###### Weekly Coaching Check-In: structured review of the week's sessions, weather-normalized HR, and aerobic efficiency.
 
 ### Run Reports
 
-Each run gets its own report page alongside a weekly mileage overview. The goal was to keep the parts of Strava I actually care about—route map, splits, HR zones—while adding the coaching metrics I used to compute by hand: weather-normalized HR, aerobic efficiency, decoupling (cardiac drift), Relative Effort / TRIMP, and automatic route comparison against previous runs on the same course.
+Each run gets a report page with a Leaflet GPS map, splits, Z1–Z5 HR zones, weather-normalized HR, aerobic efficiency, cardiac drift, Relative Effort / TRIMP, and automatic route matching against past runs on the same course.
 
 ![Run Reports overview with 7-day, 30-day, and total mileage and weekly bar chart](/assets/personal-fitness-trainer-agent/run-reports-overview.jpg)
 
 ![Individual run report showing GPS route map and performance and load metrics](/assets/personal-fitness-trainer-agent/run-report-map-metrics.jpg)
 
 ![Individual run report showing mile splits, heart rate zone breakdown, and route comparison](/assets/personal-fitness-trainer-agent/run-report-splits-hr-routes.png)
-###### Run reports: weekly mileage trends, interactive Leaflet GPS map, load/drift metrics, splits, HR zones, and automatic route matching.
 
-## Zero-Touch Syncing & Proactive Coaching
+### Lift Reports & Mobile Lift Logger
 
-Under the hood, the framework ([training-coach](https://github.com/rzsun/training-coach)) is split cleanly from my personal data: generic Python scripts, agent skills, and automation runbooks live in the public repo, while my profile, HR zones, logs, plans, and generated site live in a separate private data repo.
+Each weekly lifting block has a report showing working sets, total volume, and **Tiered INOL** load broken down by Tier 1 heavy compounds, Tier 2 compounds, and Tier 3 accessories.
 
-### Automatic Data Ingestion
+![Lift report showing Tiered INOL workout load, working volume, and sets progression table](/assets/personal-fitness-trainer-agent/lift-report.png)
 
-- **Runs & Weather (HealthFit → Google Drive → Open-Meteo):** Runs recorded on my watch export automatically as `.fit` files to Google Drive via HealthFit. A sync script pulls new activities, computes Relative Effort, TRIMP, aerobic decoupling, and route matches, and fetches historical weather from Open-Meteo to compute a heat/humidity-normalized HR and aerobic efficiency score—plus a 7-day run feasibility forecast.
-- **Health Metrics (HealthFit → Google Sheets):** Resting HR, HRV, sleep, and weight sync from HealthFit's Health Metrics sheet so the coach can spot fatigue trends alongside training load.
-- **Lifting (Google Sheets):** A sync script reads my lifting sheet and tracks whether the current week is in progress, ready to roll over to next week's block, or skipped.
+At the gym, I log sets in the **Log Lifts** view on my phone. It loads the current week's targets, lets me check off sets, edit weights/reps/notes, or rename exercises inline, and commits directly to my private GitHub data repo using a fine-grained PAT in `localStorage` (no backend server).
 
-### Scheduled Remote Loop
+![Mobile-first Log Lifts PWA interface for logging sets and reps at the gym](/assets/personal-fitness-trainer-agent/log-lifts-pwa.png)
 
-A scheduled remote agent runs three times a day (morning, midday, and evening) with no manual intervention:
+### Shoe Rotation
 
-1. Pulls the latest repos and syncs new `.fit` runs, weather, health metrics, and lifting logs.
-2. Applies double progression to the lifting sheet when a week finishes—bumping weight and resetting reps when I hit the top of the range cleanly, or holding if my notes mention form breakdown.
-3. Regenerates the static web dashboard, run reports, and lift reports, and updates today's coaching briefing (plus a full weekly check-in on Sunday evenings).
-4. Bundles the generated data and HTML reports to Google Drive, where a GitHub Actions workflow picks them up, validates the archive, and commits them to the private data repo to redeploy GitHub Pages.
+Tracks mileage across active running shoes, auto-assigns a default shoe to new runs, and lets me reassign individual runs from the browser.
 
-The result is that I just go for a run or log my sets, and a few hours later the dashboard, route comparisons, weekly scorecard, and coaching notes are all updated automatically. Whenever I want to dig deeper or adjust my plan, I can open a chat with the coach from anywhere and all of my latest context is already there.
+![Shoe Rotation Tracker showing active shoes, mileage progress bars, and recent runs](/assets/personal-fitness-trainer-agent/shoe-rotation.png)
 
-## Secondary Frontends: Sheets & Calendar
+## How It Works
 
-Even with the standalone web dashboard as the main view, keeping Google Sheets and Google Calendar in the loop still pays off in two specific places:
+The code ([hybrid-coach](https://github.com/rzsun/hybrid-coach)) is separate from my data: Python scripts, agent skills, and runbooks live in the public repo, while my profile, HR zones, logs, plans, and generated site live in a private data repo.
 
-- **Google Sheets for logging at the gym:** A spreadsheet is still the fastest mobile UI for logging sets and reps between rests. I designed mine to be phone-friendly—one row per set, newest week at the top, with targets, coaching cues, and a notes column—and the agent automatically prepends next week's block without ever overwriting what I logged.
-- **Google Calendar for a quick glance:** The daily briefing also syncs to a dedicated `Training Coach` all-day calendar event, so I can see what's left for the week right next to my normal schedule.
+### Data Sources
 
-![Auto-prepped lifting sheet and daily Google Calendar coaching briefing](/assets/personal-fitness-trainer-agent/coach-in-action.png)
-###### Secondary frontends: the auto-prepped mobile lifting sheet on the left (still great for gym logging) and the daily Google Calendar briefing on the right.
+- **Runs & Weather (HealthFit → Google Drive → Open-Meteo):** Watch runs export as `.fit` files to Google Drive. Sync scripts compute load, decoupling, route matches, weather-normalized HR, and a 7-day run feasibility forecast.
+- **Health Metrics (HealthFit → Google Sheets):** Resting HR, HRV, sleep, and weight sync from HealthFit's sheet.
+- **Lifting (Log Lifts → GitHub):** Sets, reps, weights, and notes commit directly from the phone UI into the private repo.
+
+### Scheduled Loop
+
+An agent runs three times a day (morning, midday, evening):
+
+1. Syncs new `.fit` runs, weather, health metrics, shoe mileage, and lifting logs.
+2. Applies double progression when a lifting week finishes and preps next week's block.
+3. Regenerates the dashboard, run/lift reports, shoe tracker, and daily briefing (plus a weekly check-in on Sunday).
+4. Uploads the bundle to Google Drive, where GitHub Actions validates it, commits to the private data repo, and redeploys GitHub Pages.
